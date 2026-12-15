@@ -35,14 +35,29 @@ src/
   main.jsx             Entry point, wraps the app in the router and AuthProvider
   App.jsx              Route table
   lib/supabase.js      The single Supabase client
-  lib/constants.js     AI_TOOLS, STATUSES and other shared lists
+  lib/constants.js     AI_TOOLS, STATUSES, demo manager login, GitHub URL
+  lib/dashboardStats.js  Pure functions that compute dashboard numbers
+  hooks/useDepartments.js  Loads the department list
   context/AuthContext.jsx  Session + profile (full_name, role, department) for the logged-in user
-  components/          Reusable UI pieces (Layout, Footer, ProtectedRoute, UseCaseForm, ...)
-  pages/               One file per route (Login, Signup, MyUseCases, Review, Dashboard, ...)
+  components/          Reusable UI pieces (Layout, Footer, ProtectedRoute, UseCaseForm,
+                       StatusBadge, ReviewRow, StatCard, StatTable, ui.js class names)
+  pages/               One file per route: Login, Signup, MyUseCases, NewUseCase,
+                       EditUseCase, Review (manager), Dashboard (manager)
 supabase/
   migrations/          SQL for tables, triggers and RLS policies, run in order
   seed.sql             Sample departments, users and use cases for the dashboard
 ```
+
+## Routes
+
+- `/login`, `/signup`: public
+- `/my-use-cases`, `/use-cases/new`, `/use-cases/:id/edit`: any logged-in user
+- `/review`, `/dashboard`: managers only (`<ProtectedRoute managerOnly>`)
+
+## Custom skills
+
+- `new-dashboard-card`: add a metric to the dashboard (calculation in `dashboardStats.js`,
+  display with `StatCard` / `StatTable`, verify with SQL)
 
 ## Database tables
 

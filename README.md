@@ -1,16 +1,39 @@
-# React + Vite
+# AI Use-Case Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Employees log the ways they use AI at work; a manager reviews them and sees how many hours
+per week AI saves the company, by tool and by department.
 
-Currently, two official plugins are available:
+**Stack:** Vite + React, Tailwind CSS, Supabase (Postgres, Auth, Row Level Security), Netlify.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+```bash
+npm install
+cp .env.example .env   # fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+npm run dev            # http://localhost:5173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Set up the database
 
-## Expanding the Oxlint configuration
+In the Supabase dashboard, open **SQL Editor** and run these files in order:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. `supabase/migrations/0001_schema.sql`
+2. `supabase/migrations/0002_functions_and_triggers.sql`
+3. `supabase/migrations/0003_rls_policies.sql`
+4. `supabase/seed.sql` (sample data and the demo manager account)
+
+Demo manager: `manager@aitracker.demo` / `DemoManager2026!`
+
+## Security model
+
+- RLS is on for every table. Employees read, create, edit and delete only their own use cases.
+- Managers read all use cases and change only `status` and `manager_comment` on others' rows.
+- Triggers block employees from changing `status`, `manager_comment` or any `role`.
+- New profiles are always `employee`. The manager role is set by hand in Supabase.
+- The frontend uses only the anon (publishable) key.
+
+## Deploy
+
+Netlify builds `npm run build` and publishes `dist/`. Set `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` in Netlify's environment variables. `public/_redirects` makes page
+refreshes work.
