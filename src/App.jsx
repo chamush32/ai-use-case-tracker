@@ -5,6 +5,7 @@ import EditUseCase from './pages/EditUseCase'
 import Login from './pages/Login'
 import MyUseCases from './pages/MyUseCases'
 import NewUseCase from './pages/NewUseCase'
+import Review from './pages/Review'
 import Signup from './pages/Signup'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/my-use-cases" element={<MyUseCases />} />
         <Route path="/use-cases/new" element={<NewUseCase />} />
         <Route path="/use-cases/:id/edit" element={<EditUseCase />} />
+        <Route path="/review" element={<ProtectedRoute managerOnly><Review /></ProtectedRoute>} />
       </Route>
       <Route path="*" element={<Navigate to="/my-use-cases" replace />} />
     </Routes>
