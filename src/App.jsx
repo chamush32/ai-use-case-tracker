@@ -1,8 +1,10 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
+import EditUseCase from './pages/EditUseCase'
 import Login from './pages/Login'
 import MyUseCases from './pages/MyUseCases'
+import NewUseCase from './pages/NewUseCase'
 import Signup from './pages/Signup'
 
 export default function App() {
@@ -18,6 +20,8 @@ export default function App() {
         }
       >
         <Route path="/my-use-cases" element={<MyUseCases />} />
+        <Route path="/use-cases/new" element={<NewUseCase />} />
+        <Route path="/use-cases/:id/edit" element={<EditUseCase />} />
       </Route>
       <Route path="*" element={<Navigate to="/my-use-cases" replace />} />
     </Routes>
