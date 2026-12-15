@@ -20,7 +20,8 @@ In the Supabase dashboard, open **SQL Editor** and run these files in order:
 1. `supabase/migrations/0001_schema.sql`
 2. `supabase/migrations/0002_functions_and_triggers.sql`
 3. `supabase/migrations/0003_rls_policies.sql`
-4. `supabase/seed.sql` (sample data and the demo manager account)
+4. `supabase/migrations/0004_grants.sql` (table privileges for logged-in users)
+5. `supabase/seed.sql` (sample data and the demo manager account)
 
 Demo manager: `manager@aitracker.demo` / `DemoManager2026!`
 

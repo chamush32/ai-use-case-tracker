@@ -77,7 +77,8 @@ Helper function: `public.is_manager()` returns true when the current user's prof
 
 ## Rules Claude Code must follow
 
-1. **Security lives in the database.** Every new table gets RLS turned on and explicit
+1. **Security lives in the database.** Every new table gets RLS turned on, explicit
+   GRANTs for the `authenticated` role (see 0004_grants.sql), and explicit
    policies. Never rely on hiding a button as protection.
 2. **Never use the service_role key** in the frontend, the repo, or Netlify. Only
    `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are allowed in the frontend.
